@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'feedback-form-state';
 
-const formState = {
+const formData= {
   email: '',
   message: '',
 };
@@ -11,11 +11,11 @@ const savedData = localStorage.getItem(STORAGE_KEY);
 if (savedData) {
   try {
     const parsedData = JSON.parse(savedData);
-    formState.email = parsedData.email ?? '';
-    formState.message = parsedData.message ?? '';
+    formData.email = parsedData.email ?? '';
+    formData.message = parsedData.message ?? '';
 
-    form.elements.email.value = formState.email;
-    form.elements.message.value = formState.message;
+    form.elements.email.value = formData.email;
+    form.elements.message.value = formData.message;
   } catch {
     localStorage.removeItem(STORAGE_KEY);
   }
@@ -23,12 +23,12 @@ if (savedData) {
 
 form.addEventListener('input', event => {
   const { name, value } = event.target;
-  if (!(name in formState)) {
+  if (!(name in formData)) {
     return;
   }
 
-  formState[name] = value;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+  formData[name] = value;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
 });
 
 form.addEventListener('submit', event => {
@@ -37,18 +37,18 @@ form.addEventListener('submit', event => {
   const trimmedEmail = form.elements.email.value.trim();
   const trimmedMessage = form.elements.message.value.trim();
 
-  formState.email = trimmedEmail;
-  formState.message = trimmedMessage;
+  formData.email = trimmedEmail;
+  formData.message = trimmedMessage;
 
   if (!trimmedEmail || !trimmedMessage) {
     alert('Fill please all fields');
     return;
   }
 
-  console.log({ ...formState });
+  console.log({ ...formData });
 
   localStorage.removeItem(STORAGE_KEY);
-  formState.email = '';
-  formState.message = '';
+  formData.email = '';
+  formData.message = '';
   form.reset();
 });
