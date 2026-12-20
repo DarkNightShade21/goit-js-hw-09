@@ -27,7 +27,7 @@ form.addEventListener('input', event => {
     return;
   }
 
-  formState[name] = value.trim();
+  formState[name] = value;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
 });
 
